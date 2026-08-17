@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina — Image Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Lumina</h1>
+    <p class="tagline">A small, cinematic image gallery</p>
+  </header>
+
+  <nav class="filter-bar" aria-label="Category filters">
+    <div class="filter-track" id="filterTrack">
+      <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
+      <button class="filter-btn is-active" data-category="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-category="nature" aria-pressed="false">Nature</button>
+      <button class="filter-btn" data-category="architecture" aria-pressed="false">Architecture</button>
+      <button class="filter-btn" data-category="people" aria-pressed="false">People</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="gallery" id="gallery" aria-label="Image gallery">
+      <!-- Thumbnails are rendered here by script.js -->
+    </section>
+    <p class="empty-state" id="emptyState" hidden>
+      Nothing here yet — this category has no images.
+    </p>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image viewer">
+    <div class="lightbox-backdrop"></div>
+
+    <p class="lightbox-counter" id="lightboxCounter" aria-live="polite"></p>
+
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
